@@ -49,15 +49,13 @@
   }
   all('[data-lang]').forEach(button => button.addEventListener('click',() => changeLanguage(button.dataset.lang)));
 
-  // The static HTML is already sorted by issue date. Move the same nodes
-  // so open summaries survive sorting, with missing counts always last.
-  const cited = el => el.dataset.citations === '' ? -1 : Number(el.dataset.citations);
+  // The initial DOM is in citation order (ties by issue month; missing counts last).
+  // Reuse existing nodes to retain expanded panels on sorting and language changes.
+  const newest = [...papers].sort((a,b) => b.dataset.date.localeCompare(a.dataset.date));
   for (const button of sorts) {
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-pressed') === 'true') return;
-      const order = button.dataset.sort === 'citations'
-        ? [...papers].sort((a,b) => cited(b) - cited(a))
-        : papers;
+      const order = button.dataset.sort === 'date' ? newest : papers;
       list.append(...order);
       sorts.forEach(el => el.setAttribute('aria-pressed',String(el === button)));
       updateNavigation();

@@ -428,7 +428,7 @@ tbody th { overflow-wrap:anywhere; max-width:32ch }
 .paper-text a { display:inline-block; font-size:14px; margin-top:12px; color:var(--brand); font-weight:800; border-bottom:2px solid var(--accent) }
 .paper-text a .icon { width:14px }
 .paper-text sub,.paper-text sup { line-height:0 }
-.paper-text small { font-size:14px; font-weight:750; display:block; margin-bottom:8px }
+.text-sources { display:flex; flex-wrap:wrap; gap:0 20px; align-items:center }
 .paper-panels table { margin-bottom:10px }
 @media(max-width:640px) {
   .paper-heading h3 { font-size:22px; gap:8px }
