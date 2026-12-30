@@ -146,7 +146,7 @@ h1 .zh { line-height:1.08; letter-spacing:.005em }
 .research,.cv { background:var(--alt) }
 .split { display:grid; grid-template-columns:22% minmax(0,1fr); align-items:start; gap:5% }
 .reverse { grid-template-columns:minmax(0,1fr) 22% }
-.reverse .section-title { grid-column:2; justify-self:end; flex-direction:row-reverse }
+.reverse > .section-title { grid-column:2; justify-self:end; flex-direction:row-reverse }
 .reverse .body-col { grid-column:1; grid-row:1 }
 .section-title {
   display:flex; gap:14px; align-items:center; text-transform:uppercase;
@@ -198,6 +198,13 @@ thead { background:var(--brand); color:white }
 tbody th { font-weight:600 }
 td a { text-decoration:underline; text-underline-offset:3px; white-space:nowrap; color:var(--brand); font-weight:750 }
 tbody tr:nth-child(even) { background:var(--bg) }
+.cv .reverse { grid-template-columns:minmax(0,1fr) max-content }
+.cv-heading {
+  grid-column:2; position:sticky; top:90px; display:flex; align-items:center;
+  gap:clamp(16px,1.6vw,24px);
+}
+.cv-heading .section-title { position:static }
+.cv-heading .cv-link { min-height:44px; padding:7px 14px; gap:8px; font-size:15px }
 .timeline { list-style:none; margin-left:12px; border-left:var(--line) }
 .timeline li { position:relative; padding:0 0 46px clamp(24px,3vw,50px) }
 .timeline li::before {
@@ -279,6 +286,7 @@ footer.band { padding-bottom:30px }
   .label { font-size:13px }
   .stat .icon { position:absolute; top:20px; right:14px; width:19px; height:19px }
   .split,.reverse { display:flex; flex-direction:column; gap:28px; align-items:stretch }
+  .cv-heading { position:static }
   .section-title,.reverse .section-title { position:static; flex-direction:row; font-size:23px }
   .section-title .geo { width:20px }
   .section-title .diamond { width:16px; margin-inline:4px }

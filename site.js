@@ -35,7 +35,8 @@
       || candidates[0];
     const y = anchor?.getBoundingClientRect().top;
     const atEnd = position + innerHeight >= root.scrollHeight - 2;
-    one('.cv-link').href = lang === 'zh' ? './cv.html?lang=zh' : './cv.html';
+    const cvHref = lang === 'zh' ? './cv.html?lang=zh' : './cv.html';
+    all('.cv-link').forEach(link => { link.href = cvHref });
     root.lang = lang === 'en' ? 'en' : 'zh-CN';
     document.title = root.dataset[lang];
     const meta = one('meta[name="description"]');
@@ -43,8 +44,9 @@
     all('[aria-label][data-en]').forEach(el => el.setAttribute('aria-label', el.dataset[lang]));
     one('.portrait img').alt = one('.portrait img').dataset[lang];
     all('[data-lang]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.lang === lang)));
-    const newPosition = anchor ? position + anchor.getBoundingClientRect().top - y : position;
-    window.scrollTo(0, atEnd ? root.scrollHeight : position < 30 ? position : newPosition);
+    // A shorter translation may already have moved the viewport up near the page end.
+    const shift = anchor ? anchor.getBoundingClientRect().top - y : 0;
+    window.scrollTo(0, atEnd ? root.scrollHeight : position < 30 ? position : scrollY + shift);
     updateNavigation();
   }
   all('[data-lang]').forEach(button => button.addEventListener('click',() => changeLanguage(button.dataset.lang)));
